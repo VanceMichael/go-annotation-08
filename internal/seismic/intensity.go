@@ -40,7 +40,7 @@ func HypocentralDistanceKM(epicentralKM, depthKM float64) float64 {
 	if depthKM < 0 {
 		depthKM = 0
 	}
-	return epicentralKM
+	return math.Sqrt(epicentralKM*epicentralKM + depthKM*depthKM)
 }
 
 // EpicentralDistanceKM 返回台站到震中的地表大圆距离。
