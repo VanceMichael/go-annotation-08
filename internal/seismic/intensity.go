@@ -33,6 +33,11 @@ var settingCoeffs = map[model.TectonicSetting]coeffs{
 }
 
 // HypocentralDistanceKM 返回震源距：由震中距与震源深度构成的斜距。
+//
+//	R = sqrt(D^2 + H^2)
+//
+// D 为震中距，H 为震源深度。震源距恒不小于震源深度，因此深源地震即便
+// 震中距为零，震源距仍由深度主导，从而压制近场烈度。
 func HypocentralDistanceKM(epicentralKM, depthKM float64) float64 {
 	if epicentralKM < 0 {
 		epicentralKM = 0
@@ -40,7 +45,7 @@ func HypocentralDistanceKM(epicentralKM, depthKM float64) float64 {
 	if depthKM < 0 {
 		depthKM = 0
 	}
-	return epicentralKM
+	return math.Sqrt(epicentralKM*epicentralKM + depthKM*depthKM)
 }
 
 // EpicentralDistanceKM 返回台站到震中的地表大圆距离。
